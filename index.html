@@ -120,6 +120,60 @@
       .game-panel { padding:15px; }
       .game-tabs button,.game-answer { font-size:14px; padding:10px 13px; }
     }
+
+/* تصميم قسم رياضيات السادس ابتدائي */
+#maths6 {
+  background: #f3f8ff;
+  padding: 55px 0;
+}
+#maths6 .card {
+  border: 1px solid #dce9f8;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(20, 70, 120, .07);
+}
+#maths6 .about-box {
+  background: #e8f2ff;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 20px 0;
+}
+#maths6 .maths6-answer {
+  background: #1769aa;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 25px;
+  margin: 6px;
+  min-width: 65px;
+  font-size: 18px;
+  cursor: pointer;
+}
+#maths6 .maths6-answer:hover {
+  background: #0d4f88;
+}
+#maths6 .maths6-answer:disabled {
+  opacity: .65;
+  cursor: default;
+}
+#maths6-feedback {
+  font-weight: bold;
+  min-height: 28px;
+  margin-top: 15px;
+}
+#maths6-score {
+  color: #1769aa;
+  font-weight: bold;
+  font-size: 18px;
+}
+@media(max-width:520px) {
+  #maths6 .card { padding: 17px; }
+  #maths6 .maths6-answer {
+    padding: 12px 20px;
+    margin: 5px 2px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -127,7 +181,7 @@
   <div class="container nav">
     <a class="brand" href="#home"><span class="logo">ش</span><span><span data-fr="Centre Scolaire Rayon du Savoir" data-ar="مركز الدعم المدرسي شعاع المعرفة">Centre Scolaire Rayon du Savoir</span><small data-fr="Casablanca · Maroc" data-ar="الدار البيضاء · المغرب">Casablanca · Maroc</small></span></a>
     <nav class="links">
-      <a href="#home" data-fr="Accueil" data-ar="الرئيسية">Accueil</a><a href="#about" data-fr="Le centre" data-ar="المركز">Le centre</a><a href="#programmes" data-fr="Nos niveaux" data-ar="المستويات">Nos niveaux</a><a href="#creche" data-fr="Crèche Nadia" data-ar="روض نادية">Crèche Nadia</a><a href="#contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
+      <a href="#home" data-fr="Accueil" data-ar="الرئيسية">Accueil</a><a href="#about" data-fr="Le centre" data-ar="المركز">Le centre</a><a href="#programmes" data-fr="Nos niveaux" data-ar="المستويات">Nos niveaux</a><a href="#maths6" data-fr="Maths 6ème année" data-ar="رياضيات السادس ابتدائي">Maths 6ème année</a><a href="#creche" data-fr="Crèche Nadia" data-ar="روض نادية">Crèche Nadia</a><a href="#contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
       <button class="lang" id="langBtn" type="button">العربية</button>
     </nav>
   </div>
@@ -160,6 +214,61 @@
       </div>
     </div>
   </section>
+
+  <section class="about" id="maths6">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-fr="Mathématiques – 6ème année primaire" data-ar="الرياضيات – السادس ابتدائي">Mathématiques – 6ème année primaire</h2>
+        <p data-fr="Des leçons simples, des exemples et des exercices interactifs."
+           data-ar="دروس مبسطة وأمثلة وتمارين تفاعلية.">
+          Des leçons simples, des exemples et des exercices interactifs.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔢</div>
+        <h3 data-fr="Leçon 1 : Les nombres décimaux"
+            data-ar="الدرس الأول: الأعداد العشرية">Leçon 1 : Les nombres décimaux</h3>
+
+        <p data-fr="Un nombre décimal possède une partie entière et une partie décimale, séparées par une virgule."
+           data-ar="العدد العشري يتكون من جزء صحيح وجزء عشري، يفصل بينهما فاصلة.">
+          Un nombre décimal possède une partie entière et une partie décimale, séparées par une virgule.
+        </p>
+
+        <div class="about-box">
+          <h3 data-fr="Exemple : 24,375" data-ar="مثال: 24,375">Exemple : 24,375</h3>
+          <ul class="check">
+            <li data-fr="24 : partie entière" data-ar="24: الجزء الصحيح">24 : partie entière</li>
+            <li data-fr="3 : chiffre des dixièmes" data-ar="3: رقم الأعشار">3 : chiffre des dixièmes</li>
+            <li data-fr="7 : chiffre des centièmes" data-ar="7: رقم الأجزاء من مائة">7 : chiffre des centièmes</li>
+            <li data-fr="5 : chiffre des millièmes" data-ar="5: رقم الأجزاء من ألف">5 : chiffre des millièmes</li>
+          </ul>
+        </div>
+
+        <h3 data-fr="À retenir" data-ar="تذكر">À retenir</h3>
+        <p data-fr="Pour comparer deux nombres décimaux, on compare d'abord les parties entières, puis les chiffres après la virgule."
+           data-ar="لمقارنة عددين عشريين، نقارن أولاً الجزء الصحيح، ثم الأرقام الموجودة بعد الفاصلة.">
+          Pour comparer deux nombres décimaux, on compare d'abord les parties entières, puis les chiffres après la virgule.
+        </p>
+      </div>
+
+      <div class="card" style="margin-top:22px">
+        <h3 data-fr="📝 Exercice interactif" data-ar="📝 تمرين تفاعلي">📝 Exercice interactif</h3>
+        <p data-fr="Dans le nombre 3,47, quel est le chiffre des dixièmes ?"
+           data-ar="في العدد 3,47، ما رقم الأعشار؟">
+          Dans le nombre 3,47, quel est le chiffre des dixièmes ?
+        </p>
+        <div id="maths6-options" class="game-options">
+          <button class="maths6-answer" data-answer="3">3</button>
+          <button class="maths6-answer" data-answer="4">4</button>
+          <button class="maths6-answer" data-answer="7">7</button>
+        </div>
+        <p id="maths6-feedback" aria-live="polite"></p>
+        <p id="maths6-score" data-fr="Score : 0" data-ar="النقاط: 0">Score : 0</p>
+      </div>
+    </div>
+  </section>
+
   <section class="about" id="creche">
     <div class="container">
       <div class="section-title">
@@ -774,6 +883,44 @@ transform:translateX(-50%);">
   });
 
   renderQuestion();
+})();
+</script>
+
+
+<script>
+(function () {
+  const buttons = document.querySelectorAll('.maths6-answer');
+  const feedback = document.getElementById('maths6-feedback');
+  const scoreBox = document.getElementById('maths6-score');
+  let score = 0;
+  let answered = false;
+
+  buttons.forEach(button => {
+    button.addEventListener('click', function () {
+      if (answered) return;
+
+      const isArabic = document.documentElement.lang === 'ar' ||
+                       document.documentElement.dir === 'rtl';
+
+      if (this.dataset.answer === '4') {
+        answered = true;
+        score++;
+        feedback.textContent = isArabic
+          ? 'أحسنت! إجابة صحيحة ⭐'
+          : 'Bravo ! Bonne réponse ⭐';
+        feedback.style.color = '#23823b';
+        scoreBox.textContent = isArabic
+          ? 'النقاط: ' + score
+          : 'Score : ' + score;
+        buttons.forEach(b => b.disabled = true);
+      } else {
+        feedback.textContent = isArabic
+          ? 'حاول مرة أخرى!'
+          : 'Essaie encore !';
+        feedback.style.color = '#c0392b';
+      }
+    });
+  });
 })();
 </script>
 
