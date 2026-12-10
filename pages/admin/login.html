@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration | Rayon du Savoir</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/supabase.js"></script>
+</head>
+<body>
+<main>
+<h1>Rayon du Savoir</h1>
+<p>Espace administration</p>
+
+<form id="loginForm">
+<label>Adresse e-mail</label>
+<input id="email" type="email" required>
+
+<label>Mot de passe</label>
+<input id="password" type="password" required>
+
+<button type="submit">Se connecter</button>
+</form>
+
+<p>
+<a href="#" id="forgotPassword">Mot de passe oublié ?</a>
+</p>
+
+<p id="message"></p>
+</main>
+
+<script>
+const message = document.getElementById('message');
+const form = document.getElementById('loginForm');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    message.textContent = 'Connexion...';
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value
+    });
+
+    if (error) {
+        message.textContent = 'Erreur: ' + error.message;
+        return;
+    }
+
+    const { data: profile, error: profileError } = await supabaseClient
+        .from('profiles')
+        .select('role')
+        .eq('id', data.user.id)
+        .single();
+
+    if (profileError || !profile || profile.role !== 'admin') {
+    const details = profileError
+        ? profileError.message
+        : (!profile ? 'Profil introuvable' : 'Rôle détecté: ' + profile.role);
+
+    await supabaseClient.auth.signOut();
+    message.textContent = 'Erreur profil: ' + details;
+    return;
+}
+    location.href = 'dashboard.html';
+});
+
+document.getElementById('forgotPassword').addEventListener('click', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+
+    if (!email) {
+        message.textContent = 'Entrez votre adresse e-mail.';
+        return;
+    }
+
+    message.textContent = 'Envoi du lien...';
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: 'http://127.0.0.1:8002/pages/admin/reset-password.html'
+    });
+
+    message.textContent = error
+        ? 'Erreur : ' + error.message
+        : 'Consultez votre boîte e-mail.';
+});
+</script>
+</body>
+</html>

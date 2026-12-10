@@ -1,0 +1,103 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eef4fb;
+    color: #24364b;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #123968;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+main {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.panel, .stat {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px #12396812;
+}
+
+.stat strong {
+    color: #1769aa;
+    font-size: 32px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd7e5;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 17px;
+    margin: 12px 5px 0 0;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+}
+
+.danger {
+    background: #b42318;
+}
+
+.lesson {
+    border: 1px solid #e0e8f1;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+#message {
+    color: #1769aa;
+}
+
+@media(max-width:600px) {
+    header {
+        align-items: flex-start;
+    }
+    main {
+        margin: 12px auto;
+    }
+}

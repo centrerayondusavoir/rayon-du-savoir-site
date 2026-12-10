@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration - Rayon du Savoir</title>
+<link rel="stylesheet" href="../../css/admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/supabase.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>Rayon du Savoir</h1>
+    <div>
+        <span id="adminName">Administration</span>
+        <button id="logout">Déconnexion</button>
+    </div>
+</header>
+
+<main>
+    <h2>Tableau de bord</h2>
+
+    <section class="stats">
+        <div class="stat">
+            <h3>Total des cours</h3>
+            <strong id="totalLessons">0</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Ajouter un cours</h2>
+
+        <form id="lessonForm">
+
+            <label>Titre principal *</label>
+            <input name="title" required>
+
+            <label>Titre en français</label>
+            <input name="title_fr">
+
+            <label>العنوان بالعربية</label>
+            <input name="title_ar" dir="rtl">
+
+            <label>Description</label>
+            <textarea name="description"></textarea>
+
+            <label>Niveau *</label>
+            <select name="level" required>
+                <option value="">Choisir</option>
+                <option>1AEP</option>
+                <option>2AEP</option>
+                <option>3AEP</option>
+                <option>4AEP</option>
+                <option>5AEP</option>
+                <option>6AEP</option>
+                <option>1AC</option>
+                <option>2AC</option>
+                <option>3AC</option>
+            </select>
+
+            <label>Matière *</label>
+            <input name="subject" required
+             placeholder="Mathématiques, Français, العربية...">
+
+            <label>Langue</label>
+            <select name="language">
+                <option value="fr">Français</option>
+                <option value="ar">العربية</option>
+            </select>
+
+            <label>Type de contenu</label>
+            <select name="lesson_type">
+                <option value="cours">Cours</option>
+                <option value="exercices">Exercices</option>
+                <option value="corrections">Corrections</option>
+            </select>
+
+            <label>Contenu du cours</label>
+            <textarea name="content" rows="8"></textarea>
+
+            <label>Lien du fichier PDF ou Word</label>
+            <input name="file_url" type="url"
+             placeholder="https://...">
+
+            <button type="submit">Enregistrer le cours</button>
+        </form>
+
+        <p id="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+        <h2>Gestion des cours</h2>
+        <div id="lessonsList">Chargement...</div>
+    </section>
+</main>
+
+<script src="../../js/admin.js"></script>
+</body>
+</html>
