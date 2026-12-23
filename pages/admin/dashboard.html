@@ -79,9 +79,21 @@
             <label>Contenu du cours</label>
             <textarea name="content" rows="8"></textarea>
 
-            <label>Lien du fichier PDF ou Word</label>
-            <input name="file_url" type="url"
-             placeholder="https://...">
+            <label>Fichier du cours (PDF ou Word)</label>
+<input
+    type="file"
+    id="lessonFile"
+    accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+>
+
+<p id="uploadStatus" role="status"></p>
+
+<label>Ou lien externe du fichier</label>
+<input
+    name="file_url"
+    type="url"
+    placeholder="https://..."
+>
 
             <button type="submit">Enregistrer le cours</button>
         </form>
