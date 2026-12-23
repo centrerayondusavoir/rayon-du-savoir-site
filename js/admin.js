@@ -34,13 +34,18 @@ async function initAdmin() {
     await loadLessons();
 }
 
+
+// =====================================
+// AFFICHER LES COURS
+// =====================================
+
 async function loadLessons() {
     const list = document.getElementById('lessonsList');
     list.textContent = 'Chargement...';
 
     const { data, error } = await supabaseClient
         .from('lessons')
-        .select('id,title,title_ar,level,subject,is_published,is_active')
+        .select('id,title,title_ar,level,subject,is_published,is_active,file_url')
         .order('id', { ascending: false });
 
     if (error) {
@@ -75,6 +80,17 @@ async function loadLessons() {
             ? 'Publié et actif'
             : 'Non publié ou désactivé';
 
+        item.append(title, info, status);
+
+        if (lesson.file_url) {
+            const link = document.createElement('a');
+            link.href = lesson.file_url;
+            link.textContent = 'Voir / Télécharger le fichier';
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            item.appendChild(link);
+        }
+
         const publish = document.createElement('button');
         publish.textContent = lesson.is_published
             ? 'Dépublier'
@@ -87,10 +103,15 @@ async function loadLessons() {
         remove.className = 'danger';
         remove.onclick = () => deleteLesson(lesson.id);
 
-        item.append(title, info, status, publish, remove);
+        item.append(publish, remove);
         list.appendChild(item);
     });
 }
+
+
+// =====================================
+// PUBLIER / DEPUBLIER
+// =====================================
 
 async function togglePublish(lesson) {
     const { error } = await supabaseClient
@@ -109,6 +130,11 @@ async function togglePublish(lesson) {
     await loadLessons();
 }
 
+
+// =====================================
+// SUPPRIMER UN COURS
+// =====================================
+
 async function deleteLesson(id) {
     if (!confirm('Supprimer définitivement ce cours ?')) return;
 
@@ -125,47 +151,156 @@ async function deleteLesson(id) {
     await loadLessons();
 }
 
+
+// =====================================
+// UPLOADER UN FICHIER SUR SUPABASE
+// =====================================
+
+async function uploadLessonFile(file, level) {
+
+    const allowedExtensions = ['pdf', 'doc', 'docx'];
+
+    const extension = file.name.split('.').pop().toLowerCase();
+
+    if (!allowedExtensions.includes(extension)) {
+        throw new Error('Format non autorisé. Utilisez PDF ou Word.');
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+        throw new Error('Le fichier dépasse la limite de 20 MB.');
+    }
+
+    const safeName = file.name
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9._-]/g, '_');
+
+    const filePath =
+        `${level}/${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+
+    const { error } = await supabaseClient.storage
+        .from('cours-scolaires')
+        .upload(filePath, file, {
+            cacheControl: '3600',
+            upsert: false
+        });
+
+    if (error) {
+        throw error;
+    }
+
+    const { data } = supabaseClient.storage
+        .from('cours-scolaires')
+        .getPublicUrl(filePath);
+
+    return {
+        url: data.publicUrl,
+        path: filePath
+    };
+}
+
+
+// =====================================
+// AJOUTER UN COURS
+// =====================================
+
 document.getElementById('lessonForm')
     .addEventListener('submit', async event => {
+
         event.preventDefault();
 
         const form = event.target;
         const button = form.querySelector('button[type="submit"]');
+        const message = document.getElementById('message');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const fileInput = document.getElementById('lessonFile');
+
+        let uploadedPath = null;
+
         button.disabled = true;
+        message.textContent = '';
+        uploadStatus.textContent = '';
 
-        const lesson = {
-            title: form.title.value.trim(),
-            title_ar: form.title_ar.value.trim() || null,
-            title_fr: form.title_fr.value.trim() || null,
-            description: form.description.value.trim() || null,
-            level: form.level.value,
-            subject: form.subject.value.trim(),
-            content: form.content.value.trim() || null,
-            language: form.language.value,
-            lesson_type: form.lesson_type.value,
-            file_url: form.file_url.value.trim() || null,
-            is_published: false,
-            is_active: true,
-            sort_order: 0
-        };
+        try {
 
-        const { error } = await supabaseClient
-            .from('lessons')
-            .insert(lesson);
+            let fileUrl = form.file_url.value.trim() || null;
 
-        button.disabled = false;
+            const selectedFile = fileInput.files[0];
 
-        if (error) {
-            document.getElementById('message').textContent =
+            if (selectedFile) {
+
+                uploadStatus.textContent = 'Téléchargement du fichier...';
+
+                const uploaded = await uploadLessonFile(
+                    selectedFile,
+                    form.level.value
+                );
+
+                fileUrl = uploaded.url;
+                uploadedPath = uploaded.path;
+
+                uploadStatus.textContent =
+                    'Fichier envoyé avec succès.';
+            }
+
+            const lesson = {
+                title: form.title.value.trim(),
+                title_ar: form.title_ar.value.trim() || null,
+                title_fr: form.title_fr.value.trim() || null,
+                description: form.description.value.trim() || null,
+                level: form.level.value,
+                subject: form.subject.value.trim(),
+                content: form.content.value.trim() || null,
+                language: form.language.value,
+                lesson_type: form.lesson_type.value,
+                file_url: fileUrl,
+                is_published: false,
+                is_active: true,
+                sort_order: 0
+            };
+
+            const { error } = await supabaseClient
+                .from('lessons')
+                .insert(lesson);
+
+            if (error) {
+                if (uploadedPath) {
+                    await supabaseClient.storage
+                        .from('cours-scolaires')
+                        .remove([uploadedPath]);
+                }
+
+                throw error;
+            }
+
+            message.textContent =
+                'Cours ajouté avec succès.';
+
+            uploadStatus.textContent =
+                selectedFile
+                ? 'Fichier enregistré avec succès.'
+                : '';
+
+            form.reset();
+
+            await loadLessons();
+
+        } catch (error) {
+
+            message.textContent =
                 'Erreur : ' + error.message;
-            return;
+
+            uploadStatus.textContent = '';
+
+        } finally {
+
+            button.disabled = false;
         }
-
-        document.getElementById('message').textContent =
-            'Cours ajouté avec succès.';
-
-        form.reset();
-        await loadLessons();
     });
+
+
+// =====================================
+// DEMARRAGE
+// =====================================
 
 initAdmin();
