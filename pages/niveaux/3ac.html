@@ -5,84 +5,244 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3AC - Rayon du Savoir</title>
   <link rel="stylesheet" href="../../css/education.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../js/supabase.js"></script>
 </head>
+
 <body>
+
 <header class="container">
-  <h1 data-fr="3AC – Troisième année collège" data-ar="3AC – السنة الثالثة إعدادي">3AC – Troisième année collège</h1>
+  <h1 data-fr="3AC – Troisième année collège"
+      data-ar="3AC – السنة الثالثة إعدادي">
+      3AC – Troisième année collège
+  </h1>
+
   <button class="btn" id="langBtn" type="button">العربية</button>
 </header>
+
 <main class="container">
+
   <div class="notice">
-    <strong data-fr="Espace pédagogique" data-ar="الفضاء التعليمي">Espace pédagogique</strong>
+    <strong data-fr="Espace pédagogique"
+            data-ar="الفضاء التعليمي">Espace pédagogique</strong>
+
     <p data-fr="Choisissez une matière pour consulter les cours, exercices et corrections."
        data-ar="اختر مادة للاطلاع على الدروس والتمارين والتصحيحات.">
        Choisissez une matière pour consulter les cours, exercices et corrections.
     </p>
   </div>
+
+  <!-- COURS AJOUTES PAR L'ADMINISTRATION -->
+
+  <section class="panel" id="dynamicLessons">
+
+    <h2 data-fr="Cours et documents ajoutés par le centre"
+        data-ar="الدروس والوثائق المضافة من المركز">
+        Cours et documents ajoutés par le centre
+    </h2>
+
+    <div id="lessonsContainer">
+      <p>Chargement des cours...</p>
+    </div>
+
+  </section>
+
+  <!-- MATIERES -->
+
   <div class="grid">
 
-        <article class="card">
-          <h2>Français <span lang="ar">اللغة الفرنسية</span></h2>
-          <div class="subjects">
-            <a href="../../ressources/3ac/francais/cours.html">Cours / الدروس</a>
-            <a href="../../ressources/3ac/francais/exercices.html">Exercices / التمارين</a>
-            <a href="../../ressources/3ac/francais/corrections.html">Corrections / التصحيحات</a>
-          </div>
-        </article>
-        <article class="card">
-          <h2>العربية <span lang="ar">اللغة العربية</span></h2>
-          <div class="subjects">
-            <a href="../../ressources/3ac/arabe/cours.html">Cours / الدروس</a>
-            <a href="../../ressources/3ac/arabe/exercices.html">Exercices / التمارين</a>
-            <a href="../../ressources/3ac/arabe/corrections.html">Corrections / التصحيحات</a>
-          </div>
-        </article>
-        <article class="card">
-          <h2>Mathématiques <span lang="ar">الرياضيات</span></h2>
-          <div class="subjects">
-            <a href="../../ressources/3ac/maths/cours.html">Cours / الدروس</a>
-            <a href="../../ressources/3ac/maths/exercices.html">Exercices / التمارين</a>
-            <a href="../../ressources/3ac/maths/corrections.html">Corrections / التصحيحات</a>
-          </div>
-        </article>
-        <article class="card">
-          <h2>Sciences <span lang="ar">النشاط العلمي</span></h2>
-          <div class="subjects">
-            <a href="../../ressources/3ac/sciences/cours.html">Cours / الدروس</a>
-            <a href="../../ressources/3ac/sciences/exercices.html">Exercices / التمارين</a>
-            <a href="../../ressources/3ac/sciences/corrections.html">Corrections / التصحيحات</a>
-          </div>
-        </article>
-        <article class="card">
-          <h2>Physique-Chimie <span lang="ar">الفيزياء والكيمياء</span></h2>
-          <div class="subjects">
-            <a href="../../ressources/3ac/physique-chimie/cours.html">Cours / الدروس</a>
-            <a href="../../ressources/3ac/physique-chimie/exercices.html">Exercices / التمارين</a>
-            <a href="../../ressources/3ac/physique-chimie/corrections.html">Corrections / التصحيحات</a>
-          </div>
-        </article>
-        <article class="card">
-          <h2>Éducation islamique <span lang="ar">التربية الإسلامية</span></h2>
-          <div class="subjects">
-            <a href="../../ressources/3ac/islamique/cours.html">Cours / الدروس</a>
-            <a href="../../ressources/3ac/islamique/exercices.html">Exercices / التمارين</a>
-            <a href="../../ressources/3ac/islamique/corrections.html">Corrections / التصحيحات</a>
-          </div>
-        </article>
-        <article class="card">
-          <h2>English <span lang="ar">اللغة الإنجليزية</span></h2>
-          <div class="subjects">
-            <a href="../../ressources/3ac/anglais/cours.html">Cours / الدروس</a>
-            <a href="../../ressources/3ac/anglais/exercices.html">Exercices / التمارين</a>
-            <a href="../../ressources/3ac/anglais/corrections.html">Corrections / التصحيحات</a>
-          </div>
-        </article>
+    <article class="card">
+      <h2>Français <span lang="ar">اللغة الفرنسية</span></h2>
+      <div class="subjects">
+        <a href="../../ressources/3ac/francais/cours.html">Cours / الدروس</a>
+        <a href="../../ressources/3ac/francais/exercices.html">Exercices / التمارين</a>
+        <a href="../../ressources/3ac/francais/corrections.html">Corrections / التصحيحات</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>العربية <span lang="ar">اللغة العربية</span></h2>
+      <div class="subjects">
+        <a href="../../ressources/3ac/arabe/cours.html">Cours / الدروس</a>
+        <a href="../../ressources/3ac/arabe/exercices.html">Exercices / التمارين</a>
+        <a href="../../ressources/3ac/arabe/corrections.html">Corrections / التصحيحات</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Mathématiques <span lang="ar">الرياضيات</span></h2>
+      <div class="subjects">
+        <a href="../../ressources/3ac/maths/cours.html">Cours / الدروس</a>
+        <a href="../../ressources/3ac/maths/exercices.html">Exercices / التمارين</a>
+        <a href="../../ressources/3ac/maths/corrections.html">Corrections / التصحيحات</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Sciences <span lang="ar">النشاط العلمي</span></h2>
+      <div class="subjects">
+        <a href="../../ressources/3ac/sciences/cours.html">Cours / الدروس</a>
+        <a href="../../ressources/3ac/sciences/exercices.html">Exercices / التمارين</a>
+        <a href="../../ressources/3ac/sciences/corrections.html">Corrections / التصحيحات</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Physique-Chimie <span lang="ar">الفيزياء والكيمياء</span></h2>
+      <div class="subjects">
+        <a href="../../ressources/3ac/physique-chimie/cours.html">Cours / الدروس</a>
+        <a href="../../ressources/3ac/physique-chimie/exercices.html">Exercices / التمارين</a>
+        <a href="../../ressources/3ac/physique-chimie/corrections.html">Corrections / التصحيحات</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Éducation islamique <span lang="ar">التربية الإسلامية</span></h2>
+      <div class="subjects">
+        <a href="../../ressources/3ac/islamique/cours.html">Cours / الدروس</a>
+        <a href="../../ressources/3ac/islamique/exercices.html">Exercices / التمارين</a>
+        <a href="../../ressources/3ac/islamique/corrections.html">Corrections / التصحيحات</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>English <span lang="ar">اللغة الإنجليزية</span></h2>
+      <div class="subjects">
+        <a href="../../ressources/3ac/anglais/cours.html">Cours / الدروس</a>
+        <a href="../../ressources/3ac/anglais/exercices.html">Exercices / التمارين</a>
+        <a href="../../ressources/3ac/anglais/corrections.html">Corrections / التصحيحات</a>
+      </div>
+    </article>
+
   </div>
-  <p><a class="btn" href="../college.html"
-     data-fr="Retour aux niveaux" data-ar="العودة إلى المستويات">Retour aux niveaux</a></p>
-  <p><a href="../../index.html" data-fr="Accueil du site" data-ar="الصفحة الرئيسية">Accueil du site</a></p>
+
+  <p>
+    <a class="btn" href="../college.html"
+       data-fr="Retour aux niveaux"
+       data-ar="العودة إلى المستويات">
+       Retour aux niveaux
+    </a>
+  </p>
+
+  <p>
+    <a href="../../index.html"
+       data-fr="Accueil du site"
+       data-ar="الصفحة الرئيسية">
+       Accueil du site
+    </a>
+  </p>
+
 </main>
+
 <footer>Centre Scolaire Rayon du Savoir · Casablanca</footer>
+
 <script src="../../js/education.js"></script>
+
+<script>
+
+// ======================================
+// CHARGEMENT AUTOMATIQUE DES COURS 3AC
+// ======================================
+
+async function loadPublicLessons() {
+
+  const container = document.getElementById('lessonsContainer');
+
+  try {
+
+    const { data, error } = await supabaseClient
+      .from('lessons')
+      .select('title,title_fr,title_ar,description,subject,lesson_type,language,file_url,content')
+      .eq('level', '3AC')
+      .eq('is_published', true)
+      .eq('is_active', true)
+      .order('id', { ascending: false });
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+
+      container.textContent =
+        'Aucun cours publié pour le moment.';
+
+      return;
+    }
+
+    data.forEach(lesson => {
+
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const title = document.createElement('h3');
+      title.textContent =
+        lesson.title_fr || lesson.title_ar || lesson.title;
+
+      const subject = document.createElement('p');
+      subject.textContent =
+        'Matière : ' + (lesson.subject || '');
+
+      const type = document.createElement('p');
+
+      const types = {
+        cours: 'Cours / الدروس',
+        exercices: 'Exercices / التمارين',
+        corrections: 'Corrections / التصحيحات'
+      };
+
+      type.textContent =
+        types[lesson.lesson_type] || lesson.lesson_type || '';
+
+      card.append(title, subject, type);
+
+      if (lesson.description) {
+
+        const description = document.createElement('p');
+        description.textContent = lesson.description;
+
+        card.appendChild(description);
+      }
+
+      if (lesson.content) {
+
+        const content = document.createElement('p');
+        content.textContent = lesson.content;
+
+        card.appendChild(content);
+      }
+
+      if (lesson.file_url) {
+
+        const link = document.createElement('a');
+
+        link.href = lesson.file_url;
+        link.textContent = '📥 Ouvrir / Télécharger le document';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        card.appendChild(link);
+      }
+
+      container.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error('Erreur de chargement :', error);
+
+    container.textContent =
+      'Impossible de charger les cours. Veuillez réessayer.';
+
+  }
+
+}
+
+loadPublicLessons();
+
+</script>
+
 </body>
 </html>
